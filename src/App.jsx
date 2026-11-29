@@ -59,15 +59,29 @@ import SSCCHSL from "./components/sscchsl";
 import UPSC from "./components/upsc";
 import NEET from "./components/neet";
 import Teachersnots from "./components/Teachersnots";
+import DeleteAccount from './components/DeleteAccount';
+import PrivacyPolicy from './components/PrivacyPolicy';
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col">
-        <Header />
+      <Routes>
+        {/* ---------------------------------------------------------------- */}
+        {/* Standalone page — NO Header / Footer (linked from Google Play)   */}
+        {/* ---------------------------------------------------------------- */}
+        <Route path="/delete-account" element={<DeleteAccount />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
-        <main className="flex-grow">
-          <Routes>
+        {/* ---------------------------------------------------------------- */}
+        {/* Main site layout — all other pages wrapped in Header + Footer    */}
+        {/* ---------------------------------------------------------------- */}
+        <Route
+          path="/*"
+          element={
+            <div className="min-h-screen flex flex-col">
+              <Header />
+              <main className="flex-grow">
+                <Routes>
 
             {/* Main Pages */}
             <Route path="/class-12-accountancy" element={<B12Accountancy />} />
@@ -137,10 +151,12 @@ function App() {
             />
 
           </Routes>
-        </main>
-
-        <Footer />
-      </div>
+              </main>
+              <Footer />
+            </div>
+          }
+        />
+      </Routes>
     </Router>
   );
 }
